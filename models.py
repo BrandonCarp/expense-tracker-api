@@ -24,4 +24,4 @@ class User(Base):
 # id, user_id, name, created_at
 class Category(Base):
     __tablename__ = "categories"
-
+    id: Mapped[]
