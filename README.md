@@ -2,7 +2,8 @@
 
 ![CI](https://github.com/BrandonCarp/expense-tracker-api/actions/workflows/ci.yml/badge.svg)
 
-A REST API for tracking personal expenses by category, with strict per-user data isolation.
+## Status
+In development. Built: Docker/compose, CI, db.py, User model. Next: Category, Expense, migrations, CRUD, auth
 
 ## Stack
 
@@ -43,6 +44,3 @@ docker compose run --rm --no-deps api python -m pytest
 8. Category names are unique per user, not globally — two people can both have "Gas".
 9. `DATABASE_URL` is read in exactly one place and raises at import if it's missing, so a misconfigured environment fails at startup instead of mid-query.
 
-## What's next
-
-In development. Built: Docker/compose, CI, db.py, User model. Next: Category, Expense, migrations, CRUD, auth
