@@ -2,6 +2,10 @@
 
 ![CI](https://github.com/BrandonCarp/expense-tracker-api/actions/workflows/ci.yml/badge.svg)
 
+
+## Description
+A REST API for tracking personal expenses by category, with strict per-user data isolation.
+
 ## Status
 In development. Built: Docker/compose, CI, db.py, User model. Next: Category, Expense, migrations, CRUD, auth
 
