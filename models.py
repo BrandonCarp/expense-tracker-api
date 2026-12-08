@@ -1,26 +1,22 @@
-from sqlalchemy.orm import DeclarativeBase
-from sqlalchemy.orm import Mapped
-from sqlalchemy.orm import mapped_column
-from sqlalchemy.orm import Relationship
-from sqlalchemy import ForeignKey
-from sqlalchemy import String
-from typing import List
-from typing import Optional
-from datetime import date, datetime
-# from typing import ClassVar
+from datetime import datetime
+
+from sqlalchemy import DateTime, String, func
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
 
 class Base(DeclarativeBase):
     pass
-    created_at = datetime.now()
+    
 
 
 class User(Base):
-    def __init__(self, id: int, email:str, hashed_password:str, created_at: datetime):
-        __tablename__ = "users"
+    __tablename__ = "users"
 
-
-        self.id = id
-        self.email = email
-        self.hashed_password = hashed_password
-        self.created_at = created_at
-
+    id: Mapped[int] = mapped_column(primary_key=True)
+    email: Mapped[str] = mapped_column(String(254), unique=True) 
+    hashed_password: Mapped[str] = mapped_column(String(255))
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), 
+        server_default=func.now(), 
+    )
+    
