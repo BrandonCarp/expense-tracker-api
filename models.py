@@ -19,4 +19,9 @@ class User(Base):
         DateTime(timezone=True), 
         server_default=func.now(), 
     )
-    
+
+
+# id, user_id, name, created_at
+class Category(Base):
+    __tablename__ = "categories"
+
