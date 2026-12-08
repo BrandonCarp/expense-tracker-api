@@ -45,4 +45,4 @@ docker compose run --rm --no-deps api python -m pytest
 
 ## What's next
 
-An analysis layer that reads income, recurring bills and spending history and produces a savings plan — deterministic math in code, with the model used for judgment rather than arithmetic.
+In development. Built: Docker/compose, CI, db.py, User model. Next: Category, Expense, migrations, CRUD, auth
