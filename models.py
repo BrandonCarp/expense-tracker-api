@@ -31,4 +31,8 @@ class Category(Base):
         DateTime(timezone=True),
         server_default=func.now(),
     )
+
+class Expense(Base):
+    __tablename__ = "expenses"
+    __table_args__ = (UniqueConstraint())
     
