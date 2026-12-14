@@ -7,7 +7,7 @@
 A REST API for tracking personal expenses by category, with strict per-user data isolation.
 
 ## Status
-In development. Built: Docker/compose, CI, db.py, User model. Next: Category, Expense, migrations, CRUD, auth
+In development. Built: Docker/compose, CI, db.py, User, Category and Expense models. Next: migrations, CRUD, auth
 
 ## Stack
 
@@ -41,7 +41,7 @@ docker compose run --rm --no-deps api python -m pytest
 1. Categories are per-user, not global — `categories.user_id`.
 2. Money is `Numeric(12, 2)`, never a float. Floats lose cents.
 3. An expense carries a business date (`DATE`, no time) and every table carries `created_at` as `TIMESTAMPTZ` for system time. They answer different questions.
-4. Amount, category and date are required; description is optional. Rows stay editable after creation.
+4. Amount, category and `expense_date` are required; description is optional. Rows stay editable after creation.
 5. v1 deletes are permanent. Deleting a user removes their expenses and categories, enforced by the database rather than application code. A soft-delete flag is v2.
 6. Every expense has a category. Each user gets an "Uncategorized" category at signup, and deleting a category reassigns its expenses there rather than orphaning them.
 7. That reassignment can't be expressed as a foreign key action, so it lives in the delete endpoint as reassign-then-delete in one transaction. The foreign key uses `ondelete="RESTRICT"` as a backstop: if the application logic ever fails, the database refuses the delete instead of losing data.
