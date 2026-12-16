@@ -7,11 +7,11 @@
 A REST API for tracking personal expenses by category, with strict per-user data isolation.
 
 ## Status
-In development. Built: Docker/compose, CI, db.py, User, Category and Expense models. Next: migrations, CRUD, auth
+In development. Built: User, Category and Expense models; initial migration for the users, categories and expenses tables. Next: CRUD, auth.
 
 ## Stack
 
-Python 3.13, FastAPI, SQLAlchemy, PostgreSQL 16, Docker Compose, pytest, ruff, GitHub Actions.
+Python 3.13, FastAPI, SQLAlchemy, PostgreSQL 16, Docker Compose, Alembic, pytest, ruff, GitHub Actions.
 
 ## Running locally
 
@@ -19,7 +19,8 @@ Python 3.13, FastAPI, SQLAlchemy, PostgreSQL 16, Docker Compose, pytest, ruff, G
 git clone https://github.com/BrandonCarp/expense-tracker-api.git
 cd expense-tracker-api
 cp .env.example .env     # fill in your values
-docker compose up
+docker compose up -d
+docker compose run --rm api alembic upgrade head
 ```
 
 The API serves on `http://localhost:8000`. Interactive docs at `/docs`.
