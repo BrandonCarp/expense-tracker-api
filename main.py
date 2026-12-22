@@ -1,5 +1,7 @@
 from fastapi import FastAPI
+
 from expenses import router
+
 
 def create_app() -> FastAPI:
   app = FastAPI()
@@ -16,4 +18,4 @@ def create_app() -> FastAPI:
 
 
 app = create_app()
-app.include_router(router)
+app.include_router(router, prefix="/v1")
