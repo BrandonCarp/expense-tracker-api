@@ -17,3 +17,4 @@ def get_expense(db: Annotated[Session, Depends(get_db)], user_id: Annotated[int,
     return db.scalars(select(Expense).where(Expense.user_id == user_id)).all()
 
 
+# @router.post("", tags=["expenses"], response_model=list[ExpenseCreate], status_code=201)
